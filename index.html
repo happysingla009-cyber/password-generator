@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Password Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-lock"></i> Ultimate Password Generator</h1>
+            <p>Create strong, secure passwords instantly</p>
+        </div>
+        
+        <div class="password-container">
+            <div class="password-display" id="passwordDisplay">
+                <span id="passwordText">Your password will appear here</span>
+                <button id="refreshBtn" class="icon-btn" title="Generate new">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+            <div class="password-actions">
+                <button id="copyBtn" class="action-btn">
+                    <i class="fas fa-copy"></i> Copy
+                </button>
+                <button id="speakBtn" class="action-btn">
+                    <i class="fas fa-volume-up"></i> Speak
+                </button>
+            </div>
+        </div>
+
+        <div class="options-panel">
+            <div class="option-group">
+                <h3><i class="fas fa-sliders-h"></i> Customize Your Password</h3>
+                
+                <div class="option">
+                    <label for="length">Length: <span id="lengthValue">12</span></label>
+                    <input type="range" id="length" min="6" max="30" value="12">
+                </div>
+                
+                <div class="option-grid">
+                    <div class="option-check">
+                        <input type="checkbox" id="uppercase" checked>
+                        <label for="uppercase"><i class="fas fa-font"></i> Uppercase (A-Z)</label>
+                    </div>
+                    <div class="option-check">
+                        <input type="checkbox" id="numbers" checked>
+                        <label for="numbers"><i class="fas fa-hashtag"></i> Numbers (0-9)</label>
+                    </div>
+                    <div class="option-check">
+                        <input type="checkbox" id="symbols">
+                        <label for="symbols"><i class="fas fa-asterisk"></i> Symbols (!@#$)</label>
+                    </div>
+                    <div class="option-check">
+                        <input type="checkbox" id="similar">
+                        <label for="similar"><i class="fas fa-ban"></i> Exclude similar chars (iIl1O0)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="option-group">
+                <h3><i class="fas fa-bolt"></i> Password Type</h3>
+                <div class="btn-group">
+                    <button class="type-btn active" data-type="random">Random</button>
+                    <button class="type-btn" data-type="memorable">Memorable</button>
+                    <button class="type-btn" data-type="pin">PIN</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="strength-section">
+            <div class="strength-header">
+                <h3>Password Strength</h3>
+                <span id="strengthValue">—</span>
+            </div>
+            <div class="strength-meter">
+                <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <div class="strength-desc" id="strengthDesc">Move the slider to generate a password</div>
+        </div>
+
+        <div class="history-section">
+            <h3><i class="fas fa-history"></i> Recent Passwords</h3>
+            <div class="history-list" id="historyList">
+                <div class="empty-history">No passwords generated yet</div>
+            </div>
+        </div>
+
+        <div class="theme-switch">
+            <button id="themeBtn" class="theme-btn">
+                <i class="fas fa-moon"></i> Dark Mode
+            </button>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
